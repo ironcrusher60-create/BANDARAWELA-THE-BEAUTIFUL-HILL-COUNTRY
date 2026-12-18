@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest-950: #071a0f;
+  --color-forest-900: #0d2818;
+  --color-forest-800: #143d25;
+  --color-emerald-brand: #059669;
+  --color-sage-50: #f4f8f5;
+  --color-sage-100: #e7f1ea;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.hero-3d-stage {
+  perspective: 1100px;
+}
+
+.hero-3d-text {
+  transform-style: preserve-3d;
+  text-shadow:
+    0 1px 0 rgba(7, 26, 15, 0.45),
+    0 4px 12px rgba(7, 26, 15, 0.45),
+    0 16px 36px rgba(7, 26, 15, 0.55);
+  animation: heroTitleFloat 8s ease-in-out infinite;
+}
+
+@keyframes heroTitleFloat {
+  0%, 100% {
+    transform: rotateX(4deg) translateY(0px) translateZ(0px);
+  }
+  50% {
+    transform: rotateX(0deg) translateY(-6px) translateZ(18px);
+  }
+}
+
+@keyframes mistDrift {
+  0%, 100% {
+    transform: translate3d(-2%, 0, 0) scale(1.03);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(2%, -1.5%, 0) scale(1.06);
+    opacity: 0.48;
+  }
+}
+
+.animate-mist-drift {
+  animation: mistDrift 16s ease-in-out infinite;
+}
+
+.gallery-card-img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-card:hover .gallery-card-img {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-3d-text,
+  .animate-mist-drift {
+    animation: none !important;
+    transform: none !important;
+  }
+  .gallery-card-img {
+    transition: none !important;
+  }
+}

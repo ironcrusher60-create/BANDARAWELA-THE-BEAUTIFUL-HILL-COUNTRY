@@ -1,0 +1,6 @@
+{
+  "name": "BANDARAWELA – THE BEAUTIFUL HILL COUNTRY",
+  "description": "Official tourism guide and city information portal for Bandarawela in Sri Lanka's Uva Province, featuring destinations, heritage, a masonry gallery, civic services, and an interactive travel map.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
